@@ -1,0 +1,234 @@
+# The Tree of Knowledge — the project's domain taxonomy.
+#
+# What sits at the root: a taxonomy of knowledge *subject areas*. Each branch
+# names the detail ontology that will eventually be fleshed out for that
+# domain. BFO grounds every branch; it does not appear here, because a
+# subject area is not a kind of thing — it is a region of the knowledge space,
+# which is what SKOS is for.
+#
+# Scheme:  http://atelier.local/ontology/tok.ttl
+# Concepts are addressed as  .../tok.ttl#<Concept>
+#
+# shortcut: a domain's agent role is prose in skos:definition until
+# ontology/occupations.ttl exists to be linked to properly. Replace with a
+# typed link to the occupation concept when that ontology lands.
+
+@prefix atelier:  <http://atelier.local/ontology/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix tok:      <http://atelier.local/ontology/tok.ttl#> .
+
+<http://atelier.local/ontology/tok.ttl>
+    a skos:ConceptScheme ;
+    skos:prefLabel "Tree of Knowledge"@en ;
+    dcterms:description """The organising hierarchy of this project's knowledge.
+A domain is a region of the knowledge space; a branch names the ontology that
+will be fleshed out for it. Human Occupations is the first branch to be
+populated.""" ;
+    skos:hasTopConcept
+        tok:NaturalSciences ,
+        tok:LifeSciences ,
+        tok:SocialSciences ,
+        tok:CultureSociety ,
+        tok:AppliedSciences .
+
+# ---------------------------------------------------------------- top level
+
+tok:NaturalSciences
+    a skos:Concept ;
+    skos:prefLabel "Natural Sciences"@en ;
+    skos:notation "natural-sciences" ;
+    skos:definition """Matter and energy, and the laws that govern them."""@en .
+
+tok:LifeSciences
+    a skos:Concept ;
+    skos:prefLabel "Life Sciences"@en ;
+    skos:notation "life-sciences" ;
+    skos:definition """Living systems, from molecules and cells to organisms and
+populations."""@en .
+
+tok:SocialSciences
+    a skos:Concept ;
+    skos:prefLabel "Social Sciences"@en ;
+    skos:notation "social-sciences" ;
+    skos:definition """Human beings in company: work, money, power, law, belief."""@en .
+
+tok:CultureSociety
+    a skos:Concept ;
+    skos:prefLabel "Culture and Society"@en ;
+    skos:notation "culture-society" ;
+    skos:definition """What people make, play, eat and enjoy."""@en .
+
+tok:AppliedSciences
+    a skos:Concept ;
+    skos:prefLabel "Applied Sciences and Technology"@en ;
+    skos:notation "applied-sciences" ;
+    skos:definition """Knowledge put to work: making, building, growing, moving."""@en .
+
+# ------------------------------------------------------- natural sciences
+
+tok:Physics
+    a skos:Concept ;
+    skos:prefLabel "Physics"@en ;
+    skos:notation "physics" ;
+    skos:broader tok:NaturalSciences .
+
+tok:Chemistry
+    a skos:Concept ;
+    skos:prefLabel "Chemistry"@en ;
+    skos:notation "chemistry" ;
+    skos:broader tok:NaturalSciences .
+
+tok:Mathematics
+    a skos:Concept ;
+    skos:prefLabel "Mathematics"@en ;
+    skos:notation "mathematics" ;
+    skos:broader tok:NaturalSciences .
+
+tok:EarthScience
+    a skos:Concept ;
+    skos:prefLabel "Earth Science"@en ;
+    skos:notation "earth-science" ;
+    skos:broader tok:NaturalSciences .
+
+# ----------------------------------------------------------- life sciences
+
+tok:Biology
+    a skos:Concept ;
+    skos:prefLabel "Biology"@en ;
+    skos:notation "biology" ;
+    skos:broader tok:LifeSciences .
+
+tok:BotanyZoology
+    a skos:Concept ;
+    skos:prefLabel "Botany and Zoology"@en ;
+    skos:notation "botany-zoology" ;
+    skos:broader tok:LifeSciences .
+
+tok:Medicine
+    a skos:Concept ;
+    skos:prefLabel "Medicine"@en ;
+    skos:notation "medicine" ;
+    skos:broader tok:LifeSciences .
+
+# ---------------------------------------------------------- social sciences
+
+tok:HumanOccupations
+    a skos:Concept ;
+    skos:prefLabel "Human Occupations and Activities"@en ;
+    skos:notation "human-occupations" ;
+    skos:broader tok:SocialSciences ;
+    skos:definition """The work people do: occupations, the activities they
+perform, and the skills those activities call for. First branch to be
+populated; aligned to SIC, SOC and ISCO, with skills shared across
+occupations.""" ;
+    atelier:detailOntology <http://atelier.local/ontology/occupations.ttl> .
+
+tok:CareerEmployment
+    a skos:Concept ;
+    skos:prefLabel "Career and Employment"@en ;
+    skos:notation "career-employment" ;
+    skos:notation "StuartJohnAtkinsonCareer" ;
+    skos:broader tok:SocialSciences ;
+    skos:definition """Working life: roles, progression, employers, trade-offs.
+Agent role: career adviser."""@en .
+
+tok:PersonalFinance
+    a skos:Concept ;
+    skos:prefLabel "Personal Finance"@en ;
+    skos:notation "personal-finance" ;
+    skos:notation "StuartJohnAtkinsonFinances" ;
+    skos:broader tok:SocialSciences ;
+    skos:definition """Money in a personal life: income, spending, saving,
+debt. Agent role: financial adviser."""@en .
+
+tok:PoliticalScience
+    a skos:Concept ;
+    skos:prefLabel "Political Science"@en ;
+    skos:notation "political-science" ;
+    skos:notation "StuartJohnAtkinsonPolitics" ;
+    skos:broader tok:SocialSciences ;
+    skos:definition """Power, parties, policy and public opinion. Agent role:
+political analyst."""@en .
+
+tok:ProductivityWork
+    a skos:Concept ;
+    skos:prefLabel "Productivity and Work Methods"@en ;
+    skos:notation "productivity-work" ;
+    skos:notation "StuartJohnAtkinsonProductivity" ;
+    skos:broader tok:SocialSciences ;
+    skos:definition """How work gets done: attention, method, tools, habits.
+Agent role: productivity coach."""@en .
+
+tok:Psychology
+    a skos:Concept ;
+    skos:prefLabel "Psychology"@en ;
+    skos:notation "psychology" ;
+    skos:broader tok:SocialSciences .
+
+tok:Economics
+    a skos:Concept ;
+    skos:prefLabel "Economics"@en ;
+    skos:notation "economics" ;
+    skos:broader tok:SocialSciences .
+
+tok:Law
+    a skos:Concept ;
+    skos:prefLabel "Law"@en ;
+    skos:notation "law" ;
+    skos:broader tok:SocialSciences .
+
+tok:History
+    a skos:Concept ;
+    skos:prefLabel "History"@en ;
+    skos:notation "history" ;
+    skos:broader tok:SocialSciences .
+
+# ------------------------------------------------------- culture & society
+
+tok:FoodDrink
+    a skos:Concept ;
+    skos:prefLabel "Food and Drink"@en ;
+    skos:notation "food-drink" ;
+    skos:notation "StuartJohnAtkinsonFood" ;
+    skos:broader tok:CultureSociety ;
+    skos:definition """What people eat and drink, and the work behind it. Agent
+role: nutritionist."""@en .
+
+tok:GamesInteractiveMedia
+    a skos:Concept ;
+    skos:prefLabel "Games and Interactive Media"@en ;
+    skos:notation "games-interactive-media" ;
+    skos:notation "StuartJohnAtkinsonGames" ;
+    skos:broader tok:CultureSociety ;
+    skos:definition """Games as rules, systems and play. Agent role: game
+master."""@en .
+
+tok:LeisureRecreation
+    a skos:Concept ;
+    skos:prefLabel "Leisure and Recreation"@en ;
+    skos:notation "leisure-recreation" ;
+    skos:notation "StuartJohnAtkinsonLeisure" ;
+    skos:broader tok:CultureSociety ;
+    skos:definition """Play, rest and the arts of not working. Agent role:
+leisure guide."""@en .
+
+tok:MediaArts
+    a skos:Concept ;
+    skos:prefLabel "Media and Arts"@en ;
+    skos:notation "media-arts" ;
+    skos:broader tok:CultureSociety .
+
+# ------------------------------------------------------- applied sciences
+
+tok:Agriculture
+    a skos:Concept ;
+    skos:prefLabel "Agriculture"@en ;
+    skos:notation "agriculture" ;
+    skos:broader tok:AppliedSciences .
+
+tok:EngineeringTechnology
+    a skos:Concept ;
+    skos:prefLabel "Engineering and Technology"@en ;
+    skos:notation "engineering-technology" ;
+    skos:broader tok:AppliedSciences .

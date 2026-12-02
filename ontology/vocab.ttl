@@ -1,0 +1,24 @@
+# Atelier-Synthesis — the project's own vocabulary.
+#
+# Deliberately tiny. Everything else in this project is borrowed:
+#   SKOS   — classification schemes (Tree of Knowledge, SOC, SIC, ISCO, NAICS, O*NET)
+#   BFO/IAO — grounding of things into kinds
+#   Wikidata — concrete classes, relation properties, and the QID join key
+#
+# The only term this project owns is the link from a knowledge domain to the
+# ontology that fleshes it out.
+
+@prefix atelier: <http://atelier.local/ontology/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+
+atelier:detailOntology
+    a owl:ObjectProperty ;
+    rdfs:label "detail ontology"@en ;
+    rdfs:comment """Links a knowledge domain to the ontology that fleshes it out.
+A domain says what the branch is about; the detail ontology says what the
+things in it are. Every detail ontology grounds itself in BFO.""" ;
+    rdfs:domain skos:Concept ;
+    rdfs:range owl:Ontology .
